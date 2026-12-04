@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Panel opening regression</title>
+<pre id="result">Checking the live openings against their pose cards…</pre>
+<script type="module">
+import * as THREE from 'three';
+import { createPanel } from '../src/view/panels.js';
+import { loadSleeper } from '../src/view/sleeper.js';
+import { POSES } from '../src/core/content.js';
+
+const ids = POSES.map(p => p.id);
+const renderer = new THREE.WebGLRenderer();
+const probe = new THREE.WebGLRenderTarget(256,256);
+const sample = new THREE.MeshBasicMaterial({toneMapped:false});
+const quad = new THREE.Mesh(new THREE.PlaneGeometry(2,2),sample);
+const scene = new THREE.Scene();scene.add(quad);
+const camera = new THREE.OrthographicCamera(-1,1,1,-1,.01,2);camera.position.z=1;
+
+function readOpening(panel) {
+  sample.map = panel.mat.uniforms.hole.value;
+  renderer.setRenderTarget(probe);renderer.render(scene,camera);
+  const bytes = new Uint8Array(256*256*4);
+  renderer.readRenderTargetPixels(probe,0,0,256,256,bytes);renderer.setRenderTarget(null);
+  return bytes.filter((_,i) => i%4 === 0);
+}
+
+async function check() {
+  const template=await loadSleeper();
+  const passed=[];
+  for (const [axis,seated] of [['top',false],['side',true]]) {
+    for (const first of ids) {
+      const panel=createPanel(renderer,template);
+      panel.attach(new THREE.Group(),axis,seated);
+      panel.shape(first);
+      const before=readOpening(panel);
+      const cards=panel.pictures(ids);
+      const after=readOpening(panel);
+      if (panel.openingPose!==first || !before.some(v=>v) || !after.every((v,i)=>v===before[i]))
+        throw Error('Creating the cards changed the first opening: '+axis+' / '+first);
+      if (new Set(Object.values(cards)).size!==ids.length) throw Error('Indistinguishable cards: '+axis);
+      const openings=[];
+      for (const next of [...ids,first]) {
+        panel.shape(next);panel.pictures(ids);
+        if (panel.openingPose!==next) throw Error('Stale judgement: '+next);
+        openings.push(readOpening(panel));
+      }
+      if (!openings.at(-1).every((v,i)=>v===before[i])) throw Error('Retry changed the opening');
+      for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+        const diff=openings[i].reduce((n,v,k)=>n+Number(Math.abs(v-openings[j][k])>127),0);
+        if(diff<120)throw Error('Wrong live silhouette: '+ids[i]+' / '+ids[j]);
+      }
+      passed.push(axis+' / '+first);
+    }
+  }
+  return 'PASS — first opening, other choices and retry\n'+passed.join('\n');
+}
+try { document.getElementById('result').textContent=await check(); }
+catch(e){ document.getElementById('result').textContent='FAIL — '+e.message;throw e; }
+finally { renderer.dispose(); }
+</script>

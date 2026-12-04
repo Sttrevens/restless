@@ -1,0 +1,14 @@
+{
+  "name": "restless",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "vite --host 127.0.0.1 --port 5194",
+    "build": "vite build",
+    "build:standalone": "vite build && node scripts/inline.mjs"
+  },
+  "dependencies": { "three": "0.186.1" },
+  "devDependencies": { "vite": "7.3.2" }
+}

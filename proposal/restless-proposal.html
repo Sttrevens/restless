@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SELF PORTRAIT GAME — Restless</title>
+<style>
+  @page {
+    size: 8.5in 11in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    background: #e9e7e2;
+    color: #171b26;
+    font-family: "Avenir Next", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 9pt;
+    line-height: 1.46;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    width: 8.5in;
+    height: 11in;
+    background: #faf9f6;
+    position: relative;
+    padding: 0.44in 0.56in 0.42in 0.56in;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .run-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 5pt;
+    border-bottom: 0.75pt solid #d5d2c8;
+    margin-bottom: 10pt;
+    font-size: 7.3pt;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #5b6172;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .run-foot {
+    margin-top: auto;
+    padding-top: 5.5pt;
+    border-top: 0.6pt solid #dedbd2;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 7.2pt;
+    color: #6c7284;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+
+  .hero-wrap {
+    position: relative;
+    width: 100%;
+    height: 3.04in;
+    border-radius: 3pt;
+    overflow: hidden;
+    background: #090d1a;
+    margin-bottom: 11pt;
+    flex-shrink: 0;
+  }
+  .hero-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 8%;
+    display: block;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(8, 12, 24, 0.85) 0%, rgba(8, 12, 24, 0.36) 38%, rgba(8, 12, 24, 0.0) 68%),
+      linear-gradient(0deg, rgba(8, 12, 24, 0.76) 0%, rgba(8, 12, 24, 0.0) 40%);
+  }
+  .hero-text {
+    position: absolute;
+    left: 17pt;
+    bottom: 15pt;
+    max-width: 3.7in;
+    color: #f6f4ee;
+  }
+  .hero-kicker {
+    font-size: 7.3pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f0b878;
+    font-weight: 600;
+    margin-bottom: 3pt;
+  }
+  .hero-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32pt;
+    line-height: 1.02;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    margin-bottom: 4pt;
+  }
+  .hero-sub {
+    font-size: 9.2pt;
+    line-height: 1.38;
+    color: #dde2f0;
+    font-weight: 400;
+  }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11.8pt;
+    font-weight: 600;
+    color: #1b233d;
+    margin-bottom: 5pt;
+    letter-spacing: -0.005em;
+  }
+  h3 {
+    font-size: 8.2pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #25305a;
+    margin-bottom: 3.5pt;
+  }
+  p {
+    margin-bottom: 6pt;
+    text-wrap: pretty;
+    color: #222736;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  strong {
+    font-weight: 600;
+    color: #141928;
+  }
+  .sec-num {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 7.8pt;
+    color: #b46a22;
+    margin-right: 5pt;
+    font-weight: 600;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16pt;
+  }
+  .two-col-wide {
+    display: grid;
+    grid-template-columns: 0.98fr 1.02fr;
+    gap: 12pt;
+    align-items: start;
+  }
+  .two-col-right-wide {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 14pt;
+    align-items: start;
+  }
+  .divider {
+    border: none;
+    border-top: 0.6pt solid #dcd9cf;
+    margin: 7pt 0;
+    flex-shrink: 0;
+  }
+
+  .fig {
+    margin: 0;
+  }
+  .fig img {
+    width: 100%;
+    display: block;
+    border-radius: 2.5pt;
+    border: 0.5pt solid #d0cdc2;
+  }
+  .fig figcaption {
+    font-size: 7.2pt;
+    line-height: 1.33;
+    color: #555c6e;
+    margin-top: 3pt;
+  }
+
+  .rule-box {
+    background: #f2f0ea;
+    border-left: 2.5pt solid #263366;
+    padding: 7pt 9.5pt;
+    border-radius: 0 2.5pt 2.5pt 0;
+    margin: 5.5pt 0;
+  }
+  .rule-box p {
+    font-size: 8.45pt;
+    line-height: 1.4;
+    margin-bottom: 4pt;
+  }
+  .rule-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .diagram-card {
+    background: #f4f2ec;
+    border: 0.6pt solid #dad6ca;
+    border-radius: 3pt;
+    padding: 7.5pt 9.5pt 5.5pt 9.5pt;
+    margin-top: 10pt;
+    flex-shrink: 0;
+  }
+  .diagram-title {
+    font-size: 7.3pt;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #25305a;
+    margin-bottom: 3pt;
+  }
+
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.95pt;
+    margin-top: 5pt;
+  }
+  table.clean th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #4d5468;
+    padding: 2.6pt 4pt;
+    border-bottom: 0.8pt solid #b9b5a8;
+  }
+  table.clean td {
+    padding: 2.9pt 4pt;
+    border-bottom: 0.5pt solid #e2dfd6;
+    color: #222736;
+    vertical-align: top;
+  }
+  table.clean tr:last-child td {
+    border-bottom: none;
+  }
+
+  .corr-grid-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7.5pt;
+    margin-top: 5pt;
+  }
+  .corr-grid-bot {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7.5pt;
+    margin-top: 6pt;
+  }
+  .corr-card img {
+    width: 100%;
+    height: 1.02in;
+    object-fit: cover;
+    display: block;
+    border-radius: 2pt;
+    border: 0.5pt solid #cbc7bc;
+  }
+  .corr-grid-bot .corr-card img {
+    height: 1.04in;
+  }
+  .corr-name {
+    font-size: 7.9pt;
+    font-weight: 600;
+    color: #1b233d;
+    margin-top: 3pt;
+    margin-bottom: 1.2pt;
+  }
+  .corr-desc {
+    font-size: 7.35pt;
+    line-height: 1.33;
+    color: #3a4052;
+  }
+
+  .dream-grid {
+    display: grid;
+    grid-template-columns: 0.96fr 0.96fr 1.14fr;
+    gap: 8pt;
+    align-items: start;
+    margin-top: 4.5pt;
+  }
+  .dream-grid .fig img {
+    height: 1.08in;
+    object-fit: cover;
+  }
+
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9.5pt;
+    margin-top: 6pt;
+  }
+  .vision-item {
+    background: #f3f1eb;
+    border-top: 2pt solid #263366;
+    padding: 7.5pt 8.5pt;
+    border-radius: 0 0 2.5pt 2.5pt;
+  }
+  .vision-item h3 {
+    font-size: 7.8pt;
+    margin-bottom: 3.5pt;
+    color: #1b233d;
+  }
+  .vision-item p {
+    font-size: 8.1pt;
+    line-height: 1.4;
+    color: #272d3e;
+  }
+
+  .closing-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 14pt;
+    align-items: start;
+    margin-top: 5pt;
+  }
+  .credits-line {
+    margin-top: 8pt;
+    padding-top: 5pt;
+    border-top: 0.5pt solid #dcd9cf;
+    font-size: 7.2pt;
+    line-height: 1.35;
+    color: #62687a;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <header class="run-head">
+    <span>Restless</span>
+    <span>Zimo Lu</span>
+  </header>
+
+  <div class="hero-wrap">
+    <img src="__IMG_01__" alt="Bedroom scene of Restless at 2:47 AM" />
+    <div class="hero-scrim"></div>
+    <div class="hero-text">
+      <div class="hero-kicker">Zimo Lu, Self-Portrait Game Proposal</div>
+      <h1 class="hero-title">Restless</h1>
+      <div class="hero-sub">A third-person loop game about being completely exhausted at 2:47 AM and still unable to fall asleep.</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2><span class="sec-num">01</span>Where the Idea Came From</h2>
+      <p>
+        For a stretch of high school, I went through a bad bout of insomnia. It's a lot better now, but back then, even on nights when I came home wiped out from basketball, my brain just wouldn't shut off. Even sleep meds didn't always work. The weirdest nights were when I'd take one and still lie there wide awake, groggy and wired at the same time while the room started feeling unreal. I'd keep checking my phone, doing the math on how many hours I'd get if I fell asleep right now, until I gave up on the bed and tried the sofa, a desk chair, or the cold floor.
+      </p>
+      <p>
+        It's a weirdly specific kind of frustration, so instead of trying to explain it, I wanted to put the player inside the same loop. I modeled the bedroom after mine at 2:47 AM: Kobe and Pacers-era Paul George posters over the bed, my laptop left open on the VALORANT lobby from passing the time, and a few empty energy drink cans left over from morning classes. There's a lamp, an empty glass, my phone, and a pill bottle on the nightstand, and the character wears my usual grey hoodie and jeans.
+      </p>
+    </div>
+
+    <div>
+      <h2><span class="sec-num">02</span>How the Night Loops</h2>
+      <p>
+        In Restless, being exhausted isn't enough. You only fall asleep when two meters line up at the same time: <strong>Drowsiness</strong> and <strong>Comfort</strong>. The night runs from 2:47 AM to 6:00 AM.
+      </p>
+      <div class="rule-box">
+        <p><strong>Closing your eyes</strong> builds drowsiness, but it also makes you notice whatever's keeping you awake: thirst first, then needing the bathroom, and eventually the bed itself feeling impossible to lie on.</p>
+        <p><strong>Getting up to fix it</strong> brings comfort back up, but every step out of bed drains your drowsiness, and every stumble wakes you up more while the clock keeps ticking.</p>
+        <p><strong>The doors only name rooms.</strong> Since it's your own apartment, each door says Kitchen, Bathroom, Living Room, Study, or Low Door. Walk into the wrong one half-asleep and the game won't stop or scold you; you just lose drowsiness and minutes you can't get back.</p>
+      </div>
+      <p>
+        After your first failed try, you can use the pill bottle on the nightstand once. It slowly pushes your drowsiness up and makes the rooms feel foggier and more warped, though it won't fix thirst or an uncomfortable bed on its own. When both meters line up with a clear head, you finally fall asleep. If 6:00 AM hits first, morning comes and you're starting the day on zero sleep.
+      </p>
+    </div>
+  </div>
+
+  <!-- Crisp Vector System Loop Diagram -->
+  <div class="diagram-card">
+    <div class="diagram-title">Core Loop: Fixing Discomfort Costs the Sleepiness You Need</div>
+    <svg viewBox="0 0 740 112" width="100%" height="96" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#2b3768"/>
+        </marker>
+        <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#b46a22"/>
+        </marker>
+      </defs>
+
+      <rect x="4" y="10" width="118" height="48" rx="4" fill="#ffffff" stroke="#2b3768" stroke-width="1.2"/>
+      <text x="63" y="28" text-anchor="middle" font-size="9.3" font-weight="600" fill="#18203c">1. Lie Down &amp; Rest</text>
+      <text x="63" y="41" text-anchor="middle" font-size="7.8" fill="#4f566b">Clear racing thoughts</text>
+      <text x="63" y="51" text-anchor="middle" font-size="7.8" fill="#4f566b">Close eyes to build sleep</text>
+
+      <rect x="146" y="10" width="120" height="48" rx="4" fill="#ffffff" stroke="#2b3768" stroke-width="1.2"/>
+      <text x="206" y="28" text-anchor="middle" font-size="9.3" font-weight="600" fill="#18203c">2. Need Surfaces</text>
+      <text x="206" y="41" text-anchor="middle" font-size="7.8" fill="#4f566b">Thirst, bathroom, or bed</text>
+      <text x="206" y="51" text-anchor="middle" font-size="7.8" fill="#4f566b">Discomfort blocks sleep</text>
+
+      <rect x="290" y="10" width="126" height="48" rx="4" fill="#ffffff" stroke="#2b3768" stroke-width="1.2"/>
+      <text x="353" y="28" text-anchor="middle" font-size="9.3" font-weight="600" fill="#18203c">3. Pick a Door</text>
+      <text x="353" y="41" text-anchor="middle" font-size="7.8" fill="#4f566b">Pass random dream hall</text>
+      <text x="353" y="51" text-anchor="middle" font-size="7.8" fill="#b46a22">Walking drains drowsiness</text>
+
+      <rect x="440" y="10" width="132" height="48" rx="4" fill="#ffffff" stroke="#2b3768" stroke-width="1.2"/>
+      <text x="506" y="28" text-anchor="middle" font-size="9.3" font-weight="600" fill="#18203c">4. Cross Corridor</text>
+      <text x="506" y="41" text-anchor="middle" font-size="7.8" fill="#4f566b">Fix need or reach sofa,</text>
+      <text x="506" y="51" text-anchor="middle" font-size="7.8" fill="#4f566b">chair, or floor (+Comfort)</text>
+
+      <rect x="596" y="10" width="140" height="48" rx="4" fill="#222c52" stroke="#222c52" stroke-width="1.2"/>
+      <text x="666" y="28" text-anchor="middle" font-size="9.3" font-weight="600" fill="#ffffff">5. Match 3 Postures</text>
+      <text x="666" y="41" text-anchor="middle" font-size="7.8" fill="#d7ddf2">Fit each cutout</text>
+      <text x="666" y="51" text-anchor="middle" font-size="7.6" fill="#f0b878">Both meters line up to sleep</text>
+
+      <line x1="122" y1="34" x2="142" y2="34" stroke="#2b3768" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="266" y1="34" x2="286" y2="34" stroke="#2b3768" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="416" y1="34" x2="436" y2="34" stroke="#2b3768" stroke-width="1.2" marker-end="url(#arr)"/>
+      <line x1="572" y1="34" x2="592" y2="34" stroke="#2b3768" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <path d="M 666 58 L 666 86 L 63 86 L 63 62" fill="none" stroke="#b46a22" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrAmb)"/>
+      <rect x="192" y="75" width="352" height="19" rx="3" fill="#faf9f6"/>
+      <text x="368" y="87.5" text-anchor="middle" font-size="7.9" font-weight="600" fill="#8f5116">If either meter falls short: bedroom shifts further, loop repeats until sleep or 6:00 AM</text>
+    </svg>
+  </div>
+
+  <footer class="run-foot">
+    <span>Page 1 of 3</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <header class="run-head">
+    <span>Restless</span>
+    <span>Zimo Lu</span>
+  </header>
+
+  <h2><span class="sec-num">03</span>Postures, Corridors, and Dream Passages</h2>
+
+  <!-- Top block: Posture Matching -->
+  <div class="two-col-wide">
+    <figure class="fig">
+      <img src="__IMG_02__" alt="Posture matching panel descending over bed" style="aspect-ratio:16/9;height:auto;object-fit:contain;background:#070a14;" />
+      <figcaption>Posture Matching on the bed: descending cutout panel, dual sleep meters (top left), posture silhouettes (bottom), and 2:49 AM clock.</figcaption>
+    </figure>
+
+    <div>
+      <h3>Posture Matching: Fit the Opening</h3>
+      <p style="font-size:8.45pt;line-height:1.4;">
+        Whenever you lie back down, three see-through panels with body-shaped cutouts press toward you (from above on the bed, sofa, and floor; from the side in the chair). You shift your posture to fit through each opening before it lands. Miss one and it pushes you flat, knocks your drowsiness down, and sends the same panel back down. The first two cutouts come at random like tossing and turning; the third always matches the pose that spot actually needs.
+      </p>
+      <table class="clean">
+        <thead>
+          <tr><th>Resting Spot</th><th>Target Posture</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Bed</strong></td><td>Stretched flat on your back</td></tr>
+          <tr><td><strong>Living Room Sofa</strong></td><td>Curled sideways</td></tr>
+          <tr><td><strong>Study Chair</strong></td><td>Seated upright (side view)</td></tr>
+          <tr><td><strong>Cold Floor</strong></td><td>Stretched flat</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Middle block: 5 Corridors -->
+  <h3>A Small Apartment Stretched Into Five Corridors</h3>
+  <p style="font-size:8.45pt;line-height:1.4;margin-bottom:4pt;">
+    Every bedroom door turns a short walk across my apartment into a physical obstacle tied to whatever woke me up.
+  </p>
+
+  <div class="corr-grid-top">
+    <div class="corr-card">
+      <img src="__IMG_03__" alt="Kitchen aquarium corridor" />
+      <div class="corr-name">Kitchen (Aquarium Tunnel)</div>
+      <div class="corr-desc">For thirst. Sideways underwater currents push you toward the glass walls, so you have to fight the flow to reach cold water.</div>
+    </div>
+    <div class="corr-card">
+      <img src="__IMG_04__" alt="Bathroom receding hallway" />
+      <div class="corr-name">Bathroom (Receding Hall)</div>
+      <div class="corr-desc">For the bathroom. Rushing stretches the hallway farther away while doors swing out; forcing yourself to slow down brings the exit closer.</div>
+    </div>
+    <div class="corr-card">
+      <img src="__IMG_05__" alt="Living room sinking sofa corridor" />
+      <div class="corr-name">Living Room (Sinking Sofa)</div>
+      <div class="corr-desc">Leads to the sofa. Warped carpet and oversized cushions sink under your feet, turning a few steps into timed climbs.</div>
+    </div>
+  </div>
+
+  <div class="corr-grid-bot">
+    <div class="corr-card">
+      <img src="__IMG_06__" alt="Study chair stacks corridor" />
+      <div class="corr-name">Study (Chair Stacks)</div>
+      <div class="corr-desc">Leads to the chair. Tall stacks of wooden chairs line a narrow swaying plank where losing your balance drops you back and wakes you up.</div>
+    </div>
+    <div class="corr-card">
+      <img src="__IMG_07__" alt="Low door crushing ceiling corridor" />
+      <div class="corr-name">Low Door (Crushing Ceiling)</div>
+      <div class="corr-desc">Leads to the cold floor. The ceiling keeps dropping across wooden beams until walking turns into ducking and crawling for cool air.</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Bottom block: Dream Thresholds + Escalating Bedroom -->
+  <h3>Random Dream Passages and Returning Anomalies</h3>
+  <div class="dream-grid">
+    <figure class="fig">
+      <img src="__IMG_08__" alt="Ticking clock hall with thought bubbles" />
+      <figcaption><strong>Ticking Hall:</strong> wall hands grab you and spawn floating thoughts ("The drop came in a beat late", "Six hours left") you pop to break free.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="__IMG_09__" alt="Oversized pill floor dream passage" />
+      <figcaption><strong>Pill Floor:</strong> oversized red and white tablets crack under your feet, warping perspective and slowing you down.</figcaption>
+    </figure>
+    <div>
+      <p style="font-size:8.2pt;line-height:1.42;">
+        Inspired by the hidden tunnel in <em>Coraline</em> and the shifting loops of <em>Exit 8</em>, every trip out of the bedroom passes through a random dream hall before the main corridor: furniture to climb over, heavy floors that sink around your ankles until you pull yourself up, cracked pills, or a hallway full of ticking alarm clocks and wall hands.
+      </p>
+      <p style="font-size:8.2pt;line-height:1.42;margin-top:3.5pt;">
+        Every failed trip leaves something slightly off when you get back. Posters tilt or float off the wall, the bedside lamp hovers, colored light leaks under the doors, and a quiet figure stands outside the window.
+      </p>
+    </div>
+  </div>
+
+  <footer class="run-foot">
+    <span>Page 2 of 3</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page">
+  <header class="run-head">
+    <span>Restless</span>
+    <span>Zimo Lu</span>
+  </header>
+
+  <h2><span class="sec-num">04</span>Look, Camera, and Sound</h2>
+  <div class="two-col-right-wide">
+    <div>
+      <p style="font-size:8.55pt;line-height:1.44;">
+        <strong>Color and Mood.</strong> The bedroom stays dark and quiet: deep blue walls, moonlight through the curtains, one warm lamp, and the red glow from the VALORANT lobby. Each corridor breaks away from that darkness with a bold shift in color, like cool aquarium blue or warm hallway amber, so the shift in mood hits the second you step through the door.
+      </p>
+      <p style="font-size:8.55pt;line-height:1.44;">
+        <strong>Camera Framing.</strong> In the bedroom, a fixed high angle makes the room feel small and boxed in. Stepping through a doorway drops the camera behind your shoulders, turning a few steps into a long tunnel. When you lie back down, the camera cuts overhead or sideways so you time each pose straight from the silhouette.
+      </p>
+    </div>
+    <div>
+      <figure class="fig">
+        <img src="__IMG_10__" alt="Escalated bedroom anomaly state at deep insomnia" style="aspect-ratio:16/9;height:auto;object-fit:contain;background:#070a14;" />
+        <figcaption>Deep-night bedroom state after repeated loops: tilted Kobe poster, floating Paul George poster, lifted duvet and lamp, glowing door seams, and a figure outside the window.</figcaption>
+      </figure>
+      <p style="font-size:8.35pt;line-height:1.41;margin-top:5pt;">
+        <strong>Sound Design.</strong> Instead of looping background music, the game uses shifting ambient sounds: a low room hum, clinking glass, muffled underwater noise, slamming doors, faster clock ticks, and breathing that slows down or speeds up with your drowsiness and racing thoughts.
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <h2><span class="sec-num">05</span>If There Were No Limits</h2>
+  <p style="font-size:8.55pt;line-height:1.42;">
+    With unlimited time, budget, and hardware, I'd expand Restless from one sleepless night into a full school week, where missed sleep piles up night after night and pieces of my actual day start showing up inside the apartment.
+  </p>
+
+  <div class="vision-grid">
+    <div class="vision-item">
+      <h3>1. A Full Week of Sleep Debt</h3>
+      <p>
+        Instead of resetting at dawn, the game would run across seven straight nights during an exam and basketball week. Reaching for another energy drink to get through morning classes, or crashing upright in the study chair, carries straight into the next night's starting drowsiness and leaves more clutter on the desk.
+      </p>
+    </div>
+    <div class="vision-item">
+      <h3>2. Spatial Audio and Haptics</h3>
+      <p>
+        With 3D spatial audio and subtle controller vibrations, you'd feel faint heartbeat spikes whenever a wall hand grabs your ankle, or the heavy drag of a sinking floor. Past 4:00 AM, pieces of my daytime life would bleed through the walls without warning, like a gym whistle, a DJ drum loop, or a faint VALORANT spike countdown behind the bathroom door.
+      </p>
+    </div>
+    <div class="vision-item">
+      <h3>3. An Apartment That Adapts</h3>
+      <p>
+        Corridors would shift around whatever habits you lean on. Retreating to the sofa every night makes the living room sink deeper and harder to cross; putting off water makes every hallway feel dry and claustrophobic. Thought bubbles would pull from earlier mistakes that week until the room barely looks like home, then morning hits and everything goes back to normal.
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <h2><span class="sec-num">06</span>About the Prototype</h2>
+  <div class="closing-grid">
+    <div>
+      <p style="font-size:8.55pt;line-height:1.45;">
+        The images here come from a playable single-night 3D prototype I built with Three.js, Blender, and custom web audio to test whether the two-meter tension, pressing posture panels, and surreal corridors actually feel like 3:00 AM.
+      </p>
+      <p style="font-size:8.55pt;line-height:1.45;">
+        Modeling the room around my real posters, laptop, and everyday clothes changed the mood right away. Once the space actually looked like my bedroom, even small shifts like a crooked Kobe poster or a glowing door seam felt personal.
+      </p>
+      <div class="credits-line">
+        <strong>Asset Credits:</strong> Base character mesh via MakeHuman (CC0); bedroom poster photography via Wikimedia Commons (CC BY-SA).
+      </div>
+    </div>
+    <figure class="fig">
+      <img src="__IMG_11__" alt="6:00 AM dawn ending still awake on the bed" style="aspect-ratio:16/9;height:auto;object-fit:contain;background:#0e1222;" />
+      <figcaption>6:00 AM dawn ending: morning light fills the room, the posters straighten back out, and the night ends with you still awake.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="run-foot">
+    <span>Page 3 of 3</span>
+  </footer>
+</section>
+
+</body>
+</html>

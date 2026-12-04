@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070914" />
+    <title>Restless</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Restless">
+      <canvas id="world" aria-label="Your home at night"></canvas>
+      <div id="dream-veil" aria-hidden="true"></div>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="thoughts" aria-label="Thoughts"></div>
+      <div id="lids" aria-hidden="true"><i></i><i></i></div>
+
+      <header id="hud" hidden>
+        <div class="status">
+          <div class="meter drowsy" id="m-drowsy"><span>Drowsiness</span><div class="bar"><i></i><b></b></div></div>
+          <div class="meter comfort" id="m-comfort"><span>Comfort</span><div class="bar"><i></i><b></b></div></div>
+          <div class="reason"><span id="chips"></span><p id="cause"></p></div>
+        </div>
+        <div class="clock"><span id="clock">2:47 AM</span><div class="night"><i id="night-fill"></i></div><small>Dawn at 6:00</small><button id="pause-game" type="button">Pause</button></div>
+      </header>
+
+      <section id="card" class="card" hidden aria-live="polite">
+        <p class="eyebrow" id="card-eyebrow"></p>
+        <h2 id="card-title"></h2>
+        <p id="card-detail"></p>
+        <div class="actions" id="card-actions"></div>
+      </section>
+
+      <section id="banner" class="banner" hidden><p id="banner-eyebrow"></p><h2 id="banner-title"></h2><em id="banner-line"></em></section>
+
+      <section id="poses" class="poses" hidden aria-label="Choose a posture">
+        <p class="poses-title" id="poses-title">Match posture</p>
+        <div id="pose-cards"></div>
+      </section>
+
+      <p id="prompt" class="prompt" aria-live="polite"></p>
+      <p id="toast" class="toast" aria-live="polite"></p>
+      <div id="fade" aria-hidden="true"></div>
+
+      <section id="pause-screen" class="overlay" hidden><div class="overlay-content"><h1>Paused</h1><button class="primary" type="button" id="resume">Resume</button></div></section>
+      <section id="overlay" class="overlay">
+        <div class="overlay-content">
+          <p class="eyebrow" id="overlay-eyebrow">2:47 AM</p>
+          <h1 id="overlay-title">Restless</h1>
+          <p id="overlay-copy">Exhausted, still awake.</p>
+          <button id="primary" class="primary" type="button">Play</button>
+          <div class="start-help" id="start-help">
+            <p><kbd>W A S D</kbd> Move · <kbd>Space</kbd> Interact / Hold to close eyes</p>
+            <p><kbd>← ↓ ↑</kbd> Posture · <kbd>Click</kbd> Clear thought</p>
+            <small>~6 min · Headphones recommended</small>
+          </div>
+          <div class="settings" id="settings">
+            <label>Volume <input id="volume" type="range" min="0" max="100" value="70" aria-label="Volume"></label>
+            <label><input id="gentle" type="checkbox"> Reduced motion</label>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
